@@ -1,0 +1,154 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(#fff7fb, #ffeef4);
+  overflow: hidden;
+  text-align: center;
+}
+
+/* ---------- BACKGROUND IMAGE ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("bg.jpg") center / cover no-repeat;
+  opacity: 0.15;
+  filter: blur(2px);
+  z-index: -1;
+}
+
+/* ---------- MAIN CONTAINER ---------- */
+.container {
+  padding: 40px 20px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- SLIDES ---------- */
+.slide {
+  display: none;
+  animation: fade 1s ease;
+}
+
+.slide.active {
+  display: block;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- TEXT ---------- */
+h1, h2 {
+  color: #ff4d6d;
+}
+
+p {
+  font-size: 18px;
+  color: #444;
+  line-height: 1.6;
+}
+
+.emotional {
+  font-size: 20px;
+}
+
+.final-title {
+  font-size: 32px;
+}
+
+.final-text {
+  font-size: 20px;
+}
+
+@media (max-width: 600px) {
+  .final-title {
+    font-size: 36px;
+  }
+}
+
+/* ---------- BUTTON ---------- */
+button {
+  margin-top: 28px;
+  padding: 12px 28px;
+  background: #ff758f;
+  border: none;
+  border-radius: 30px;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* ---------- PHOTOS ---------- */
+.big-photo {
+  width: 75%;
+  max-width: 300px;
+  max-height: 42vh;
+  object-fit: contain;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+  margin-bottom: 18px;
+}
+
+@media (max-width: 600px) {
+  .big-photo {
+    width: 90%;
+    max-width: 360px;
+    max-height: 50vh;
+  }
+}
+
+/* ---------- BALLOON CONTAINER ---------- */
+#balloons {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ---------- REALISTIC BALLOONS ---------- */
+.balloon {
+  position: fixed;
+  width: 36px;
+  height: 48px;
+  border-radius: 50% 50% 45% 45%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    #ffffff,
+    #ff8fab 40%,
+    #ff4d6d 75%
+  );
+  animation: floatUp linear infinite;
+  opacity: 0.95;
+  box-shadow:
+    inset -2px -4px 6px rgba(0,0,0,0.18),
+    0 6px 14px rgba(0,0,0,0.25);
+}
+
+/* balloon knot */
+.balloon::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 9px;
+  height: 7px;
+  background: #ff4d6d;
+  border-radius: 0 0 4px 4px;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); }
+  to { transform: translateY(-120vh); }
+}
+
+/* ---------- BACKGROUND EFFECTS ---------- */
+#confetti,
+#fireworks {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
